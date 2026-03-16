@@ -5,10 +5,13 @@ import 'package:movie_app/drawer_item.dart';
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
   static const List<Widget> drawerItemList = [
-    DrawerItem(icon_from_parent: Icons.home, text: "Home"),
+    DrawerItem(icon_from_parent: Icons.home, text: "Home screen"),
     DrawerItem(icon_from_parent: Icons.settings, text: "Settings"),
-    DrawerItem(icon_from_parent: Icons.sync_problem_outlined, text: "About"),
-    DrawerItem(icon_from_parent: Icons.exit_to_app, text: "Logout"),
+    DrawerItem(
+      icon_from_parent: Icons.sync_problem_outlined,
+      text: "About the app ",
+    ),
+    DrawerItem(icon_from_parent: Icons.exit_to_app, text: "Logout please"),
   ];
 
   @override

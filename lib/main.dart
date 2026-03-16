@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/Tablet_grid_view_builder.dart';
+import 'package:movie_app/adaptive_layout_widget.dart';
 import 'package:movie_app/custom_drawer.dart';
 import 'package:movie_app/Mobile_grid_view_builder.dart';
+import 'package:movie_app/desktop_third_screen.dart';
 import 'dart:developer' as dev;
 
 import 'package:movie_app/list_view_section.dart';
@@ -27,31 +29,30 @@ class _Course_Assisted_Ui_TestingState
   @override
   Widget build(BuildContext context) {
     var data = MediaQuery.sizeOf(context);
+    //  dev.log("value for the whole screen is ${data.width}");
     dev.log("${data.height.toString()} ${data.width.toString()}");
     return MaterialApp(
       home: Scaffold(
         key: scaffoldKey,
         drawer: const CustomDrawer(),
-        appBar: AppBar(
-          leading: GestureDetector(
-            child: Icon(Icons.menu, color: Colors.white),
-            onTap: () => scaffoldKey.currentState!.openDrawer(),
-          ),
-          title: const Text('app demo', style: TextStyle(color: Colors.white)),
-          backgroundColor: Colors.black,
-        ),
-        body: LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth < 600) {
-              //Mobile Ui
-              return MobileUiScrollUi(count: 9, data: data);
-            } else if (constraints.maxWidth < 900) {
-              //Tablet Ui
-              return TabletScroolUi();
-            } else {
-              return DeskTopUi();
-            }
-          },
+        appBar:
+            MediaQuery.sizeOf(context).width < 900
+                ? AppBar(
+                  leading: GestureDetector(
+                    child: Icon(Icons.menu, color: Colors.white),
+                    onTap: () => scaffoldKey.currentState!.openDrawer(),
+                  ),
+                  title: const Text(
+                    'app demo',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  backgroundColor: Colors.black,
+                )
+                : null,
+        body: AdaptiveLayoutWidget(
+          MobileUiScrollUi: (context) => MobileUiScrollUi(count: 4, data: data),
+          DeskTopUi: (context) => DeskTopUi(),
+          TabletScroolUi: (context) => TabletScroolUi(),
         ),
       ),
     );
@@ -63,7 +64,13 @@ class DeskTopUi extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: [CustomDrawer(), Expanded(child: TabletScroolUi())]);
+    return Row(
+      children: [
+        Expanded(child: CustomDrawer()),
+        Expanded(flex: 3, child: TabletScroolUi()),
+        Expanded(child: DesktopWidget()),
+      ],
+    );
   }
 }
 

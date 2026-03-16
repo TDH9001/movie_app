@@ -11,9 +11,18 @@ class DrawerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<String> value = text.split("");
+    value.map((item) {
+      return "$item ";
+    });
+    String LastText = value.join(" ");
     return ListTile(
       leading: Icon(icon_from_parent, size: 28),
-      title: Text(text),
+      title: FittedBox(
+        child: Text(LastText),
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentGeometry.centerLeft,
+      ),
       style: ListTileStyle.drawer,
     );
   }
