@@ -19,6 +19,8 @@ class MobileGridBoxWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: Color.fromARGB(255, 180, 180, 180),
               borderRadius: BorderRadius.circular(10),
+              
+              
             ),
           ),
         );

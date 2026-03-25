@@ -1,4 +1,6 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:confetti/confetti.dart';
 import 'package:movie_app/Tablet_grid_view_builder.dart';
 import 'package:movie_app/adaptive_layout_widget.dart';
 import 'package:movie_app/custom_drawer.dart';
@@ -24,6 +26,19 @@ class Course_Assisted_Ui_Testing extends StatefulWidget {
 class _Course_Assisted_Ui_TestingState
     extends State<Course_Assisted_Ui_Testing> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  late ConfettiController _confettiController;
+
+  @override
+  void initState() {
+    super.initState();
+    _confettiController = ConfettiController(duration: const Duration(seconds: 2));
+  }
+
+  @override
+  void dispose() {
+    _confettiController.dispose();
+    super.dispose();
+  }
 
   // This widget is the root of your application.
   @override
@@ -49,10 +64,32 @@ class _Course_Assisted_Ui_TestingState
                   backgroundColor: Colors.black,
                 )
                 : null,
-        body: AdaptiveLayoutWidget(
-          MobileUiScrollUi: (context) => MobileUiScrollUi(count: 4, data: data),
-          DeskTopUi: (context) => DeskTopUi(),
-          TabletScroolUi: (context) => TabletScroolUi(),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            _confettiController.play();
+          },
+          child: const Icon(Icons.celebration),
+        ),
+        body: Stack(
+          children: [
+            AdaptiveLayoutWidget(
+              MobileUiScrollUi: (context) => MobileUiScrollUi(count: 4, data: data),
+              DeskTopUi: (context) => DeskTopUi(),
+              TabletScroolUi: (context) => TabletScroolUi(),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: ConfettiWidget(
+                confettiController: _confettiController,
+                blastDirection: math.pi / 2, // radial value - down
+                maxBlastForce: 5,
+                minBlastForce: 2,
+                emissionFrequency: 0.05,
+                numberOfParticles: 20,
+                gravity: 0.1,
+              ),
+            ),
+          ],
         ),
       ),
     );
